@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ravipati Harshitha — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0e1a;
+    --bg2: #16142a;
+    --bg3: #1e1b36;
+    --accent: #c084fc;
+    --accent2: #818cf8;
+    --spark: #e879f9;
+    --text: #f0eeff;
+    --muted: #9d97c4;
+    --border: rgba(192,132,252,0.18);
+    --card-bg: rgba(255,255,255,0.04);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 6%;
+    background: rgba(15,14,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--accent), var(--spark));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 8rem 6% 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+  }
+  .orb1 { width: 420px; height: 420px; background: rgba(192,132,252,0.15); top: 10%; left: -10%; }
+  .orb2 { width: 320px; height: 320px; background: rgba(232,121,249,0.10); bottom: 5%; right: -5%; }
+  .orb3 { width: 250px; height: 250px; background: rgba(129,140,248,0.12); top: 50%; left: 60%; }
+
+  .hero-badge {
+    display: inline-block; padding: 0.35rem 1rem;
+    border: 1px solid var(--border); border-radius: 999px;
+    font-size: 0.8rem; color: var(--accent); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    background: rgba(192,132,252,0.07);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    font-weight: 800; line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-split {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--spark) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: var(--muted); max-width: 560px; margin: 1.2rem auto 2.5rem;
+    font-weight: 400;
+  }
+  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.75rem 2rem; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+    background: linear-gradient(135deg, var(--accent), var(--spark));
+    color: #fff; text-decoration: none; border: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.75rem 2rem; border-radius: 8px; font-size: 0.95rem; font-weight: 500;
+    background: transparent; color: var(--accent);
+    border: 1px solid var(--accent); text-decoration: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { background: rgba(192,132,252,0.1); transform: translateY(-2px); }
+  .hero-scroll { margin-top: 4rem; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.1em; }
+  .scroll-arrow { display: block; margin: 0.5rem auto 0; width: 20px; height: 20px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); animation: bounce 1.5s infinite; }
+  @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+
+  /* SECTIONS */
+  section { padding: 5rem 6%; }
+  .section-label {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--accent); font-weight: 600; margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700; margin-bottom: 3rem; color: var(--text);
+  }
+  .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--spark)); border-radius: 2px; margin-bottom: 2.5rem; }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.97rem; }
+  .about-text p strong { color: var(--text); }
+  .about-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .chip {
+    padding: 0.35rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--border); font-size: 0.8rem;
+    color: var(--accent); background: rgba(192,132,252,0.07);
+  }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.4rem; text-align: center;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.6rem;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .skill-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.8rem; color: var(--text); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag { font-size: 0.74rem; padding: 0.2rem 0.6rem; border-radius: 4px; background: rgba(192,132,252,0.1); color: var(--muted); }
+
+  /* PROJECTS */
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.8rem; }
+  .project-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem; position: relative;
+    transition: border-color 0.25s, transform 0.2s;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--spark));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .project-card:hover { border-color: rgba(192,132,252,0.4); transform: translateY(-5px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-tag {
+    display: inline-block; font-size: 0.72rem; padding: 0.2rem 0.7rem;
+    border-radius: 999px; border: 1px solid var(--border);
+    color: var(--spark); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .project-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.7rem; color: var(--text); }
+  .project-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-pill {
+    font-size: 0.74rem; padding: 0.25rem 0.65rem; border-radius: 4px;
+    background: rgba(129,140,248,0.12); color: var(--accent2);
+    border: 1px solid rgba(129,140,248,0.2);
+  }
+
+  /* EDUCATION & CERTS */
+  #education { background: var(--bg); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 6px; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, var(--accent), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 2rem; }
+  .timeline-dot {
+    position: absolute; left: -1.85rem; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+  }
+  .timeline-item h4 { font-family: 'Syne', sans-serif; font-size: 0.98rem; font-weight: 700; color: var(--text); }
+  .timeline-item .tl-sub { font-size: 0.82rem; color: var(--accent); margin: 0.2rem 0; }
+  .timeline-item .tl-desc { font-size: 0.83rem; color: var(--muted); }
+  .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+  .cert-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.2rem;
+  }
+  .cert-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .cert-item h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+  .cert-item p { font-size: 0.78rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--bg2); text-align: center; }
+  .contact-inner { max-width: 560px; margin: 0 auto; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2rem; font-size: 0.97rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.4rem; border-radius: 10px;
+    border: 1px solid var(--border); color: var(--muted);
+    text-decoration: none; font-size: 0.88rem;
+    background: var(--card-bg); transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 6%; text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 1rem 4%; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 5%; }
+  }
+  @media (max-width: 500px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">H.R</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <span class="hero-badge">Open to Opportunities</span>
+  <h1>
+    Ravipati<br>
+    <span class="hero-split">Harshitha</span>
+  </h1>
+  <p class="hero-sub">
+    CSE undergrad blending <strong style="color:var(--text)">Python</strong>, <strong style="color:var(--text)">UI/UX Design</strong> &amp; <strong style="color:var(--text)">Generative AI</strong> — building products where code meets craft.
+  </p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-scroll">
+    scroll
+    <span class="scroll-arrow"></span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label">About Me</p>
+      <h2>Design + Code<br>In One Mind</h2>
+      <div class="divider"></div>
+      <p>I'm a <strong>B.Tech Computer Science & Engineering</strong> student from Guntur, Andhra Pradesh, with a passion for building at the intersection of technology and design.</p>
+      <p>My work spans from writing <strong>clean Python code</strong> to designing <strong>high-fidelity UI prototypes</strong> — and I'm deeply curious about <strong>AI & Generative AI</strong> and how these tools shape the future of software.</p>
+      <p>I believe every great product needs both technical rigor and a human-first design perspective — and that's exactly what I bring to the table.</p>
+      <div class="about-chips">
+        <span class="chip">Python Developer</span>
+        <span class="chip">UI/UX Designer</span>
+        <span class="chip">AI Enthusiast</span>
+        <span class="chip">Creative Problem Solver</span>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">AI Workshops</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Core Domains</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2026</div>
+        <div class="stat-label">Graduating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Work With</p>
+  <h2>Technical Skills</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <h3>Programming</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">OOP</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">File Handling</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <h3>UI/UX Design</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Wireframing</span>
+        <span class="skill-tag">Lo-fi Prototypes</span>
+        <span class="skill-tag">Hi-fi Prototypes</span>
+        <span class="skill-tag">Mobile Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <h3>AI & Machine Learning</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Gen AI Basics</span>
+        <span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag">AI/ML Concepts</span>
+        <span class="skill-tag">NLP Fundamentals</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <h3>Tools & Platforms</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Google Colab</span>
+        <span class="skill-tag">Matplotlib</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">What I've Built</p>
+  <h2>Projects</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="project-tag">Python · CLI</span>
+      <h3>Student Management System</h3>
+      <p>A console-based application to manage student records with full CRUD operations — add, update, delete, and view — built using clean Object-Oriented Python.</p>
+      <div class="project-techs">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">OOP</span>
+        <span class="tech-pill">CRUD</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag">UI/UX · Figma</span>
+      <h3>Doctor Appointment Booking App</h3>
+      <p>End-to-end wireframes from low-fidelity to high-fidelity for a mobile healthcare app. Focused on seamless appointment scheduling and optimal user interaction flows.</p>
+      <div class="project-techs">
+        <span class="tech-pill">Figma</span>
+        <span class="tech-pill">Wireframing</span>
+        <span class="tech-pill">Prototyping</span>
+        <span class="tech-pill">Mobile UX</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag">Gen AI · NLP</span>
+      <h3>AI-Powered FAQ Chatbot</h3>
+      <p>A rule-based chatbot enhanced with Generative AI API to answer FAQs. Implemented intent recognition and context management for improved accuracy.</p>
+      <div class="project-techs">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">Generative AI</span>
+        <span class="tech-pill">NLP</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag">Web · Design</span>
+      <h3>Personal Portfolio Website</h3>
+      <p>Designed and developed a fully responsive portfolio site applying UI/UX best practices — mobile-first layout, thoughtful typography, and smooth interactions.</p>
+      <div class="project-techs">
+        <span class="tech-pill">HTML</span>
+        <span class="tech-pill">CSS</span>
+        <span class="tech-pill">JavaScript</span>
+        <span class="tech-pill">Responsive Design</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag">Python · Data</span>
+      <h3>Expense Tracker Application</h3>
+      <p>A CLI-based expense tracker with category-wise summaries, persistent CSV storage, and monthly spending reports visualized using Matplotlib charts.</p>
+      <div class="project-techs">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">Matplotlib</span>
+        <span class="tech-pill">CSV</span>
+        <span class="tech-pill">Data Viz</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag">AI · Workshop</span>
+      <h3>AI Workshop Mini Project</h3>
+      <p>Hands-on project from an AI workshop exploring real-world AI applications. Collaborated with peers to implement AI/ML concepts and Generative AI use cases.</p>
+      <div class="project-techs">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">AI/ML</span>
+        <span class="tech-pill">Gen AI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <p class="section-label">Background</p>
+  <h2>Education & Certifications</h2>
+  <div class="divider"></div>
+  <div class="edu-grid">
+    <div>
+      <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; margin-bottom:1.5rem; color:var(--muted);">Education</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h4>B.Tech — Computer Science & Engineering</h4>
+          <p class="tl-sub">Narasaraopeta Engineering College · 2022 – 2026</p>
+          <p class="tl-desc">Strong academic performance with focus on software development, AI, and emerging technologies.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h4>Intermediate Education</h4>
+          <p class="tl-sub">Guntur, Andhra Pradesh</p>
+          <p class="tl-desc">Foundation in Mathematics, Physics, and Computer Science.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; margin-bottom:1.5rem; color:var(--muted);">Certifications & Workshops</h3>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-icon">🤖</div>
+          <div>
+            <h4>Generative AI Workshop</h4>
+            <p>Completed · 2024</p>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">🧠</div>
+          <div>
+            <h4>Artificial Intelligence Workshop</h4>
+            <p>Completed · 2024</p>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">💡</div>
+          <div>
+            <h4>AI Workshop Mini Project</h4>
+            <p>Python · AI/ML Concepts · 2024</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Let's Connect</p>
+    <h2>Get In Touch</h2>
+    <div class="divider" style="margin:0 auto 1.5rem;"></div>
+    <p>I'm currently open to internships, collaborations, and exciting opportunities in software development, UI/UX design, or AI. Feel free to reach out!</p>
+    <a href="mailto:harshitharavipati1@gmail.com" class="btn-primary" style="display:inline-block;">
+      Send me an Email
+    </a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/harshitha-ravipati-15a17b36b" target="_blank" class="contact-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/harshitharavipati1-ai" target="_blank" class="contact-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:harshitharavipati1@gmail.com" class="contact-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & Built by <strong style="color:var(--accent)">Ravipati Harshitha</strong> · 2025</p>
+</footer>
+
+</body>
+</html>
